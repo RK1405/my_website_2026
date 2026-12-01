@@ -63,6 +63,7 @@ const block = x => {
   if (x.list) return `<ul>${x.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
   if (x.steps) return `<ol class="steps">${x.steps.map(i => `<li>${esc(i)}</li>`).join("")}</ol>`;
   if (x.quote) return `<blockquote>${esc(x.quote)}</blockquote>`;
+  if (x.code) return `<pre class="code"><code>${esc(x.code)}</code></pre>`;
   if (x.video || x.youtube) {
     const cap = x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : "";
     if (x.youtube) return `<figure class="vid"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.youtube)}" title="${esc(x.caption || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${cap}</figure>`;

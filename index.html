@@ -368,6 +368,7 @@
   .article .yt { position: relative; overflow: hidden; }
   .article .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .article figure.vid figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+  .article pre.code { margin: 18px 0 22px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: var(--radius); font: 400 .88rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
   .article blockquote { margin: 20px 0; padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; font-size: 1.08rem; font-style: italic; color: var(--accent-2); }
   .article .outcome { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 8px; font-weight: 500; }
   .share { margin-top: 36px; padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1320,11 +1321,66 @@ const CATEGORIES = ["Career", "AI & Agents", "Life", "Travel"];
 //  2) Simple post (good for Life / Travel): "body" is a list of paragraphs. Inside body you can also use
 //     { h: "Heading" }, { list: ["a", "b"] }, { steps: ["first", "second"] } and { quote: "..." }.
 //     Videos: { video: "videos/clip.mp4", poster: "images/frame.jpg", caption: "..." } for a short MP4 in the
-//     videos folder, or { youtube: "VIDEO_ID", caption: "..." } for a YouTube video. Example:
+//     videos folder, or { youtube: "VIDEO_ID", caption: "..." } for a YouTube video.
+//     Code or a prompt to copy: { code: "line one\nline two" }. Example:
 //     { slug: "first-trip-to-dubai", title: "My first trip to Dubai", category: "Travel", period: "Mar 2026", start: "2026-03",
 //       tag: "Dubai", summary: "One-line teaser shown on the card.",
 //       body: ["First paragraph...", "Second paragraph..."] },
 const BLOGS = [
+  {
+    slug: "ai-job-search-digest",
+    title: "How I taught Claude to find jobs that fit me: a Job Openings Digest in my inbox",
+    client: "Personal project · A Claude scheduled task",
+    period: "Dec 2026", start: "2026-12-01", category: "AI & Agents", tag: "Job search agent", icon: "💼",
+    image: "images/blog-job-digest.jpg", credit: "Illustration made for this post",
+    tech: ["Claude", "Scheduled tasks", "Gmail", "Browser", "Prompt design"],
+    summary: "Searching job boards by hand means the same searches, the same listings and good roles that vanish in a day or two. So I gave the routine part to Claude: five times a day it finds new openings that match my profile, scores them and emails me a short digest. Here is how to build your own.",
+    result: "A scored shortlist of new, fitting roles in my inbox, five times a day",
+    body: [
+      "Looking for a job can feel like a second job. The searches are the same every day, the same listings keep coming back, and the good ones are gone in a day or two.",
+      "So I gave the routine part to Claude. Five times a day, a scheduled task searches for new openings that match my profile, scores each one, and emails me a short digest. I open one email and start at the top of the table.",
+      { h: "What my Job Openings Digest does" },
+      { list: [
+        "It runs five times a day: 9 am, 12 noon, 3 pm, 6 pm and 9 pm India time.",
+        "It searches Naukri, other job boards and LinkedIn, covering both job listings and recent posts where recruiters and hiring managers announce openings.",
+        "It looks for the titles I'm after (such as AI Project Manager, IT Delivery Head and Senior Project Manager) and the keywords that matter to me (ERP, digital transformation and AI), and only for postings from the last 48 hours.",
+        "It skips anything it has already sent me.",
+        "It emails one digest: a short note on why these roles fit and which to prioritise, then a table with company, role, source, link and a fit score from 1 to 10, highest first.",
+        "When there is nothing new, it sends nothing."
+      ] },
+      { h: "How to build yours" },
+      { steps: [
+        "Write down what \"a good fit\" means. A short paragraph about you: your current role, years of experience, key skills and certifications, where you can work and your notice period. Add the job titles you want and a handful of keywords. The more specific you are, the better the scores will be.",
+        "Choose where Claude should look. Pick the job boards you actually use, plus LinkedIn. Posts by recruiters and hiring managers on LinkedIn can be a useful extra source, because some openings are mentioned there as well as listed.",
+        "Connect your tools. A Gmail connector lets Claude send the digest to your own address, and a signed-in browser lets it open sites that need a login. Never put passwords in the prompt.",
+        "Write the prompt. Use the template below as a starting point.",
+        "Make it remember what it has sent. Ask Claude to put a Gmail label on every digest, and to check that label before each run so it skips jobs you have already seen.",
+        "Ask for a score and a reason. A 1 to 10 fit score against your profile, plus a one-line reason for the best matches, turns a long list into a short to-do list.",
+        "Put it on a schedule. Create a scheduled task in Claude with your prompt and the times you want it to run. Start with once or twice a day and increase it once you trust the results.",
+        "Review and tune. Read the first few digests and adjust the titles, keywords and scoring until the top of the table is what you would pick yourself."
+      ] },
+      { h: "A prompt you can copy" },
+      "Replace everything in angle brackets with your own details.",
+      { code: "Run a job search and email me a digest of NEW openings.\n\nABOUT ME: <current role, years of experience, key skills and certifications, location, notice period>\n\nSEARCH\n- Sources: <your job boards> and LinkedIn (jobs, and recent posts by recruiters announcing openings)\n- Titles: <title 1>, <title 2>, <title 3>\n- Keywords: <keyword 1>, <keyword 2>, <keyword 3>\n- Only openings posted in the last 48 hours\n\nDEDUPE\nBefore emailing, search my mailbox for the label JOB_Openings and collect every link already sent. Skip any job already sent (same link, or same company and title). If nothing is new, do not send an email.\n\nEMAIL\nSend it to my own address with the subject \"Job Openings - <date and time>\" and apply the label JOB_Openings. Start with 2 to 4 sentences on why these roles fit me and which to prioritise. Then add a table: Company | Role | Source | Link | Score (1 to 10 fit against my profile, highest first), with a one-line reason for the top rows.\n\nRULES\nOnly include links you actually opened. Never invent listings. Never apply for anything." },
+      { h: "What makes it work" },
+      { list: [
+        "A freshness limit. Asking for the last 48 hours only keeps the digest about what is new.",
+        "Remembering what it sent. The label and the duplicate check are what stop your inbox filling with the same roles.",
+        "A score with a reason. It tells you where to look first, and it makes you notice when the scoring is off.",
+        "Honest rules. \"Only real links you opened. Never invent listings\" matters, because AI can make mistakes. Open the link yourself before you act on anything.",
+        "Silence when there is nothing new. A digest you can trust is one that only arrives when it has something to say."
+      ] },
+      { h: "Things to keep in mind" },
+      { list: [
+        "Keep it read-only. My digest finds and emails roles; it never applies for me, and I'd keep it that way.",
+        "Treat the score as a guide to where to look first, not a verdict on whether to apply.",
+        "Check each site's rules about automated access, and keep your own sign-ins private.",
+        "Leave out personal details the search doesn't need, and don't share a prompt publicly if it contains private information. The template above uses placeholders for that reason."
+      ] },
+      "The best part is the time it gives back. I no longer start the day with the same five searches; I open one email and begin with the best match. If you build your own, start small, read the first few digests carefully and tune it until it feels like a sharp assistant that knows what you are looking for.",
+      "If you'd like help building an agent like this for your team or business, take a look at my Services page."
+    ]
+  },
   {
     slug: "guru-ai-tutor",
     title: "Who said software is hard to build? Meet Guru, the AI tutor I built for my cousin",
@@ -1978,6 +2034,7 @@ function renderBlock(x) {
   if (x.list) return `<ul>${x.list.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`;
   if (x.steps) return `<ol class="steps">${x.steps.map(i => `<li>${esc(i)}</li>`).join("")}</ol>`;
   if (x.quote) return `<blockquote>${esc(x.quote)}</blockquote>`;
+  if (x.code) return `<pre class="code"><code>${esc(x.code)}</code></pre>`;
   if (x.video || x.youtube) {
     const cap = x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : "";
     if (x.youtube) return `<figure class="vid"><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(x.youtube)}" title="${esc(x.caption || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>${cap}</figure>`;

@@ -59,6 +59,7 @@ const blogText = posts.map(b => {
       if (typeof x === "string") lines.push(x);
       else if (x.h) lines.push(`(${x.h})`);
       else if (x.quote) lines.push(`"${x.quote}"`);
+      else if (x.code) lines.push(x.code);
       else if (x.list || x.steps) lines.push(...(x.list || x.steps).map(i => "- " + i));
     }
   }
