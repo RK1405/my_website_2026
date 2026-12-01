@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,11 +7,11 @@
 <meta name="description" content="Ramakrishnann Sasikumar: PMP and CSM certified MuleSoft, Salesforce and ERP Program Manager with 10+ years of delivery. Directs a USD 20M integration portfolio at NTT DATA. Portfolio, case studies and contact." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet" />
 <link rel="icon" href="favicon.ico?v=2" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png?v=2" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2" />
-<meta name="theme-color" content="#0b2e6f" />
+<meta name="theme-color" content="#000000" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -632,6 +632,191 @@
     .marquee .track { animation: none; flex-wrap: wrap; width: auto; }
     .marquee { -webkit-mask-image: none; mask-image: none; }
   }
+
+/* ============ V4 PREVIEW: black and white, with blue as the only accent ============ */
+:root[data-theme="dark"] {
+  --bg: #000; --bg-alt: #0a0a0a; --surface: #0f0f0f; --surface-2: #181818; --text: #f5f5f5; --muted: #a3a3a3; --border: #2a2a2a;
+  --accent: #4f8dff; --accent-2: #9cc0ff; --accent-soft: rgba(79,141,255,.16); --on-accent: #000;
+  --shadow: none;
+}
+:root[data-theme="light"] {
+  --bg: #fff; --bg-alt: #f5f5f5; --surface: #fff; --surface-2: #f2f2f2; --text: #0a0a0a; --muted: #525252; --border: #e4e4e4;
+  --accent: #1d4ed8; --accent-2: #1e40af; --accent-soft: rgba(29,78,216,.08); --on-accent: #fff;
+  --shadow: none;
+}
+:root[data-theme="dark"], :root[data-theme="light"] { --accent-3: var(--accent); --glow-1: transparent; --glow-2: transparent; --radius: 3px; --max: 1180px; }
+
+/* Base */
+body { background: var(--bg); background-image: none; font-family: "Poppins", "Inter", system-ui, sans-serif; font-weight: 300; overflow-x: clip; }
+body::after { display: none; }
+strong, b { font-weight: 600; }
+h1, h2, h3 { font-family: "Poppins", "Inter", sans-serif; font-weight: 300; letter-spacing: -.01em; }
+h3 { font-weight: 400; }
+.page-title { font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.lead { font-weight: 300; }
+.eyebrow, .v4-tag { display: inline-block; align-self: flex-start; background: var(--text); color: var(--band, var(--bg)); padding: 4px 12px; font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: none; border-radius: 0; margin-bottom: 18px; }
+.card { box-shadow: none; border-radius: var(--radius); }
+.tilt { transform: none !important; }
+.tilt::after { display: none; }
+.tilt:hover { box-shadow: none; }
+.chip { border-radius: 2px; font-weight: 400; background: transparent; border: 1px solid var(--border); color: var(--text); }
+h2.sub::before { border-radius: 0; width: 3px; }
+
+/* Buttons: outlined, square; one solid blue for the main action */
+.btn { border-radius: 0; background: transparent; color: var(--text); border: 1px solid var(--text); font-weight: 400; letter-spacing: .02em; padding: 12px 26px; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { transform: none; box-shadow: none; filter: none; background: var(--text); color: var(--bg); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--text); }
+.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+.btn.solid:hover { background: transparent; color: var(--accent); }
+
+/* Navigation: flat bar, small type, Contact in a white box */
+header.nav { top: 0; margin: 0; padding: 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+.nav-inner.container { height: 70px; padding: 0 16px; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; }
+@media (min-width: 720px) { .nav-inner.container { padding: 0 32px; } }
+.logo { font-weight: 400; font-size: .98rem; letter-spacing: .01em; }
+.logo .mark { border-radius: 0; background: var(--text); color: var(--bg); font-weight: 600; }
+.nav-links a { border-radius: 0; font-size: .82rem; font-weight: 400; letter-spacing: .03em; padding: 8px 14px; border-bottom: 1px solid transparent; }
+.nav-links a:hover { background: none; color: var(--text); border-bottom-color: var(--muted); }
+.nav-links a.active { background: none; color: var(--text); border-bottom-color: var(--accent); }
+.nav-links a[data-page="contact"] { background: var(--text); color: var(--bg); margin-left: 8px; border-bottom: 0; }
+.nav-links a[data-page="contact"]:hover { background: var(--accent); color: var(--on-accent); }
+.icon-btn { border-radius: 0; background: transparent; }
+.icon-btn:hover { border-color: var(--accent); }
+@media (max-width: 800px) {
+  .nav-links { top: 70px; left: 0; right: 0; border-radius: 0; border: 0; border-bottom: 1px solid var(--border); box-shadow: none; background: var(--bg); padding: 8px 16px 16px; }
+  .nav-links a[data-page="contact"] { margin: 8px 0 0; text-align: center; }
+}
+
+/* Other pages: sharper cards, boxed filters, black call-to-action */
+.filter, .sort-btn { border-radius: 0; }
+.filter.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.filter.active:hover { color: var(--bg); }
+.post { border-radius: var(--radius); }
+.post.featured { border-radius: var(--radius); }
+.feat-tag, .cat-badge { border-radius: 0; }
+.award-banner { border-radius: var(--radius); background: var(--surface); }
+.svc-cta { border-radius: var(--radius); background: #000; border: 1px solid var(--border); }
+.svc-cta .btn { background: #fff; color: #000; border-color: #fff; }
+.svc-cta .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+.tl-item::before { border-color: var(--accent); }
+.g-item, .lightbox img, .article .hero-img, .article figure.vid video { border-radius: var(--radius); }
+footer { background: var(--bg); border-top: 1px solid var(--border); }
+
+/* ============ HOME: full-width black and white bands ============ */
+#home { padding-top: 0; padding-bottom: 0; }
+.v4-band { position: relative; padding: 96px 0; background: var(--band); color: var(--text); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+.v4-band.dark { --band: #000; --text: #f5f5f5; --muted: #a3a3a3; --border: #2a2a2a; --surface: #0d0d0d; --surface-2: #181818; --accent: #4f8dff; --accent-2: #9cc0ff; --accent-soft: rgba(79,141,255,.16); --on-accent: #000; }
+.v4-band.light { --band: #fff; --text: #0a0a0a; --muted: #525252; --border: #e4e4e4; --surface: #fff; --surface-2: #f2f2f2; --accent: #1d4ed8; --accent-2: #1e40af; --accent-soft: rgba(29,78,216,.08); --on-accent: #fff; }
+.v4-band h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.15; margin-bottom: 16px; }
+.v4-band p { color: var(--muted); }
+.v4-head { max-width: 640px; margin-bottom: 48px; }
+.v4-head p { font-size: 1.05rem; }
+.v4-more { margin-top: 40px; font-weight: 400; }
+.v4-more a { color: var(--accent); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.v4-more a:hover { text-decoration: none; }
+
+/* Hero */
+.v4-hero { padding: 0; min-height: 660px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; }
+.v4-hero-text { display: flex; flex-direction: column; justify-content: center; padding: 88px 56px 88px 0; }
+.v4-hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.1; font-weight: 300; margin-bottom: 14px; }
+.v4-hero h1 span { background: none; -webkit-text-fill-color: currentColor; color: var(--accent); }
+.v4-hero .role { color: var(--text); font-weight: 400; font-size: 1.05rem; }
+.v4-hero p.intro { color: var(--muted); font-size: 1rem; max-width: 560px; margin-bottom: 32px; }
+.v4-hero p.intro strong { color: var(--text); font-weight: 500; }
+.v4-hero-photo { position: absolute; top: 0; bottom: 0; left: 50%; right: calc(50% - 50vw); background: #111; }
+.v4-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; }
+.v4-hero .hero-cta .btn { padding: 12px 22px; }
+.hero .role .caret { background: var(--accent); }
+
+/* Numbers and platforms */
+.v4-statsband { padding: 0 0 56px; }
+.v4-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+.v4-stats .stat { padding: 36px 28px; border-left: 1px solid var(--border); background: none; }
+.v4-stats .stat:first-child { border-left: 0; padding-left: 0; }
+.v4-stats .stat b { font-weight: 200; font-size: clamp(2.2rem, 4vw, 3.2rem); color: var(--accent); line-height: 1.1; margin-bottom: 6px; }
+.v4-stats .stat span { color: var(--muted); font-size: .88rem; }
+.v4-statsband .logo-strip { margin-top: 0; }
+.marquee .track span { border-radius: 0; font-weight: 400; background: transparent; }
+
+/* About */
+.v4-about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.v4-about-text p { margin-bottom: 14px; font-size: 1.02rem; }
+.v4-about-text .btn { margin-top: 14px; }
+.v4-collage { position: relative; min-height: 540px; }
+.v4-collage img { position: absolute; object-fit: cover; display: block; }
+.v4-collage .c1 { top: 0; right: 0; width: 48%; aspect-ratio: 3 / 4; }
+.v4-collage .c2 { top: 26%; left: 0; width: 40%; aspect-ratio: 3 / 4; }
+.v4-collage .c3 { bottom: 0; right: 10%; width: 32%; aspect-ratio: 1 / 1; }
+
+/* Services: one large feature card on the left, two stacked on the right */
+.v4-svc { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto auto; gap: 40px 32px; }
+.v4-svc a { display: flex; flex-direction: column; color: var(--text); }
+.v4-svc a:hover { text-decoration: none; }
+.v4-svc-main { grid-row: span 2; }
+.v4-svc-img { overflow: hidden; background: var(--surface-2); }
+.v4-svc-side .v4-svc-img { aspect-ratio: 16 / 9; }
+.v4-svc-main .v4-svc-img { flex: 1; min-height: 360px; }
+.v4-svc-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.v4-svc a:hover .v4-svc-img img { transform: scale(1.03); }
+.v4-svc-txt { padding-top: 16px; }
+.v4-svc h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.v4-svc-main h3 { font-size: 1.5rem; font-weight: 300; }
+.v4-svc span { color: var(--muted); font-size: .9rem; }
+
+/* Why work with me */
+.v4-why-grid { display: grid; gap: 20px; }
+.v4-box { background: #000; color: #fff; padding: 38px 44px; width: min(660px, 100%); }
+.v4-box:nth-child(odd) { margin-left: auto; }
+.v4-box h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 300; color: #fff; margin-bottom: 10px; }
+.v4-box p { color: #c8c8c8; font-size: .98rem; }
+
+/* Recognition */
+.v4-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.v4-card { background: #fff; color: #0a0a0a; padding: 32px 30px; }
+.v4-card small { display: block; font-size: .78rem; color: #525252; margin-bottom: 14px; letter-spacing: .04em; }
+.v4-card h3 { font-size: 1.3rem; color: #0a0a0a; margin-bottom: 8px; }
+.v4-card p { color: #525252; font-size: .92rem; }
+.v4-certs { margin-top: 36px; }
+
+/* Latest posts */
+.v4-posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.v4-post { display: block; color: var(--text); }
+.v4-post:hover { text-decoration: none; }
+.v4-post img, .v4-ph { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: grid; place-items: center; background: var(--surface-2); font-size: 2.4rem; margin-bottom: 14px; transition: transform .4s; }
+.v4-post { overflow: hidden; }
+.v4-post:hover img { transform: scale(1.03); }
+.v4-post small { display: block; color: var(--accent); font-size: .78rem; margin-bottom: 6px; }
+.v4-post h3 { font-size: 1.08rem; line-height: 1.4; font-weight: 400; }
+
+/* Contact call to action and Ava */
+.v4-cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.v4-cta p { font-size: 1.05rem; margin-bottom: 28px; }
+.v4-cta .ask-ava { margin: 0; padding: 28px; border-radius: var(--radius); }
+.ask-chips button { border-radius: 0; }
+
+/* Reveal on scroll */
+.v4-reveal { opacity: 1; }
+
+@media (max-width: 960px) {
+  .v4-hero { grid-template-columns: 1fr; min-height: 0; }
+  .v4-hero-text { padding: 56px 0 40px; }
+  .v4-hero-photo { position: relative; left: 0; right: 0; aspect-ratio: 4 / 4.4; order: 2; margin: 0 calc(50% - 50vw); }
+  .v4-about, .v4-cta { grid-template-columns: 1fr; gap: 40px; }
+  .v4-collage { min-height: 440px; }
+  .v4-svc { grid-template-columns: 1fr; }
+  .v4-svc-main { grid-row: auto; }
+  .v4-svc-main .v4-svc-img { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+  .v4-cards, .v4-posts { grid-template-columns: 1fr; }
+  .v4-stats { grid-template-columns: repeat(2, 1fr); }
+  .v4-stats .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .v4-stats .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .v4-box { padding: 28px 26px; }
+}
+@media (max-width: 600px) {
+  .v4-band { padding: 64px 0; }
+  .v4-statsband { padding: 0 0 40px; }
+  .v4-collage { min-height: 380px; }
+}
 </style>
 </head>
 <body>
@@ -660,69 +845,123 @@
 
   <!-- ===================== HOME ===================== -->
   <section class="page" id="home">
-    <div class="hero">
-      <div>
-        <div class="badges">
-          <span class="badge">PMP · CSM</span>
-        </div>
+
+    <!-- Hero: black, text left, large portrait right -->
+    <div class="v4-band dark hero v4-hero">
+      <div class="v4-hero-text">
+        <span class="v4-tag">Program Manager · PMP · CSM</span>
         <h1>Hi, I'm <span>Ramakrishnann Sasikumar</span></h1>
         <div class="role"><span class="rot">Program Manager · MuleSoft, Salesforce & ERP</span></div>
         <p class="intro">PMP and CSM certified Program Manager with 10+ years of delivery, specialising in <strong>MuleSoft</strong>, <strong>Salesforce</strong> and <strong>ERP</strong> programmes. At NTT DATA I direct a USD 20M portfolio of 20+ projects for US and UK clients, from Salesforce Sales and Service Cloud rollouts to MuleSoft API-led integration with Oracle, SAP and Microsoft Dynamics. I'm known for turning troubled accounts around.</p>
         <div class="hero-cta">
-          <a href="#blogs" class="btn">Read my blogs →</a>
-          <a href="resume.pdf" class="btn ghost" download="Ramakrishnann_Sasikumar_Resume.pdf">Download résumé</a>
+          <a href="#contact" class="btn solid" data-reason="Job opportunity">Contact</a>
+          <a href="#blogs" class="btn">Read my blogs</a>
+          <a href="resume.pdf" class="btn" download="Ramakrishnann_Sasikumar_Resume.pdf">Résumé</a>
         </div>
       </div>
-      <aside class="profile">
-        <div class="photo"><img src="images/me.jpg" alt="Ramakrishnann Sasikumar, Program Manager" fetchpriority="high" onerror="this.parentNode.classList.add('nophoto');this.remove()"><span>RS</span></div>
-        <h3>Delivery Lead Consultant, NTT DATA</h3>
-        <div class="loc">📍 Chennai, India</div>
-        <ul>
-          <li>USD 20M portfolio, 20+ projects</li>
-          <li>40%+ gross margin across 7 industries</li>
-          <li>50+ member onshore/offshore team</li>
-          <li>US & UK clients</li>
-        </ul>
-      </aside>
+      <div class="v4-hero-photo"><img src="images/me.jpg" alt="Ramakrishnann Sasikumar, Program Manager" fetchpriority="high"></div>
     </div>
 
-    <div class="now-strip"><span class="now-dot" aria-hidden="true"></span><b>Currently</b><span class="ni">Directing a USD 20M portfolio at NTT DATA</span><span class="ni">Building <a href="#blogs/guru-ai-tutor" data-post="guru-ai-tutor">AI tutors</a> and agents with Claude</span><span class="ni">Counting the days to GTA 6</span></div>
-
-    <div class="logo-strip">
-      <span class="ls-label">Platforms<br>I deliver on</span>
-      <div class="marquee"><div class="track"><span>MuleSoft</span><span>Salesforce Sales Cloud</span><span>Salesforce Service Cloud</span><span>SAP</span><span>Oracle Cloud</span><span>Microsoft Dynamics 365</span><span>Business Central</span><span>Acumatica</span><span>AWS</span><span>Azure</span><span>Jira</span><span>Claude</span></div></div>
-    </div>
-
-    <div class="stats">
-      <div class="card stat"><b>10+</b><span>Years in delivery</span></div>
-      <div class="card stat"><b>$20M</b><span>Portfolio managed</span></div>
-      <div class="card stat"><b>64+</b><span>Integrations as reusable APIs</span></div>
-      <div class="card stat"><b>+70%</b><span>Flagship account margin, up from −30%</span></div>
-    </div>
-
-    <h2 class="sub">What I do</h2>
-    <div class="highlights">
-      <div class="card highlight"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5 16l4.5-4.5 3.5 3 6.5-7"/><path d="M15 7.5h4v4"/></svg></div><h3>Programme & Portfolio Delivery</h3><p>P&L ownership, budgeting and forecasting, earned value tracking, and monthly steering committees with C-level stakeholders.</p></div>
-      <div class="card highlight"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M7.8 10.9l8.4-4.2"/><path d="M7.8 13.1l8.4 4.2"/></svg></div><h3>Digital Transformation</h3><p><strong>MuleSoft</strong> API-led connectivity across <strong>Salesforce</strong>, Oracle Cloud, Microsoft Dynamics and Business Central, on AWS and Azure.</p></div>
-      <div class="card highlight"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div><h3>AI-Assisted Delivery</h3><p>Built an AI-assisted Agile method that cut person-hours per sprint by around 45%, and drive Generative AI adoption across delivery teams.</p></div>
-    </div>
-
-    <p class="more-link"><a href="#services">See how I can help on the Services page →</a></p>
-
-    <div class="award-banner">
-      <div class="trophy">🏆</div>
-      <div>
-        <h3>India Delivery Excellence Award, NTT DATA (FY25)</h3>
-        <p>Given to 65 of around 40,000 employees. Also named Best People Manager (Q4 2025) and winner of Best Technical Paper (2025).</p>
+    <!-- Numbers and platforms -->
+    <div class="v4-band dark v4-statsband">
+      <div class="v4-stats">
+        <div class="stat"><b>10+</b><span>Years in delivery</span></div>
+        <div class="stat"><b>$20M</b><span>Portfolio managed</span></div>
+        <div class="stat"><b>64+</b><span>Integrations as reusable APIs</span></div>
+        <div class="stat"><b>+70%</b><span>Flagship account margin, up from −30%</span></div>
+      </div>
+      <div class="logo-strip">
+        <span class="ls-label">Platforms<br>I deliver on</span>
+        <div class="marquee"><div class="track"><span>MuleSoft</span><span>Salesforce Sales Cloud</span><span>Salesforce Service Cloud</span><span>SAP</span><span>Oracle Cloud</span><span>Microsoft Dynamics 365</span><span>Business Central</span><span>Acumatica</span><span>AWS</span><span>Azure</span><span>Jira</span><span>Claude</span></div></div>
       </div>
     </div>
 
-    <div class="card ask-ava" id="askAva" hidden>
-      <span class="ava-av" data-ava></span>
-      <div>
-        <h3>Questions? Ask Ava</h3>
-        <p>My AI assistant answers from everything on this site, in seconds.</p>
-        <div class="ask-chips"></div>
+    <!-- About: white, text left, photo collage right -->
+    <div class="v4-band light v4-about">
+      <div class="v4-about-text v4-reveal">
+        <span class="v4-tag">About me</span>
+        <h2>Calm delivery for complex programmes</h2>
+        <p>I started out building robots and IoT products, and now lead enterprise integration programmes for global clients. My focus is simple: clear scope, honest reporting and steady communication, from kick-off to go-live and hypercare.</p>
+        <p>I enjoy recovering accounts that are in trouble. My flagship global e-commerce account went from minus 30% to a sustained plus 70% margin, one of the strongest recoveries in our Business Unit.</p>
+        <a href="#about" class="btn">More about me</a>
+      </div>
+      <div class="v4-collage v4-reveal" aria-hidden="true">
+        <img class="c1" src="images/award-fy25.jpg" alt="" loading="lazy">
+        <img class="c2" src="images/award-stage-fy25.jpg" alt="" loading="lazy">
+        <img class="c3" src="images/blog-construction.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Services: black, three tall staggered photo cards -->
+    <div class="v4-band dark v4-services">
+      <div class="v4-head v4-reveal">
+        <span class="v4-tag">Services</span>
+        <h2>How I can help</h2>
+        <p>Programme delivery, project recovery, MuleSoft and Salesforce work, and AI agents built around one clear problem.</p>
+      </div>
+      <div class="v4-svc">
+        <a href="#services" class="v4-svc-main v4-reveal"><div class="v4-svc-img"><img src="images/blog-recovery.jpg" alt="" loading="lazy"></div><div class="v4-svc-txt"><h3>Programme &amp; portfolio delivery</h3><span>P&amp;L, governance, steering committees and recovery of troubled accounts</span></div></a>
+        <a href="#services" class="v4-svc-side v4-reveal"><div class="v4-svc-img"><img src="images/blog-ecommerce.jpg" alt="" loading="lazy"></div><div class="v4-svc-txt"><h3>MuleSoft &amp; Salesforce delivery</h3><span>API-led integration, CRM and ERP modernisation</span></div></a>
+        <a href="#services" class="v4-svc-side v4-reveal"><div class="v4-svc-img"><img src="images/blog-ai-agile.jpg" alt="" loading="lazy"></div><div class="v4-svc-txt"><h3>AI agents &amp; AI-assisted Agile</h3><span>Practical agents and GenAI for delivery teams</span></div></a>
+      </div>
+      <p class="v4-more"><a href="#services">See all services →</a></p>
+    </div>
+
+    <!-- Why work with me: white, three black boxes stepping across -->
+    <div class="v4-band light v4-why">
+      <div class="v4-head v4-reveal">
+        <span class="v4-tag">Why work with me</span>
+        <h2>Results you can measure</h2>
+      </div>
+      <div class="v4-why-grid">
+        <div class="v4-box v4-reveal"><h3>Margin-focused delivery</h3><p>A USD 20M portfolio of 20+ projects across 7 industries, run at 40%+ gross margin.</p></div>
+        <div class="v4-box v4-reveal"><h3>People who grow</h3><p>Leading a 50+ member onshore and offshore team and mentoring 15+ project managers and Scrum Masters, which earned Best People Manager at NTT DATA (Q4 2025).</p></div>
+        <div class="v4-box v4-reveal"><h3>AI that saves time</h3><p>An AI-assisted Agile method that cut person-hours per sprint by around 45% on a live MuleSoft project.</p></div>
+      </div>
+    </div>
+
+    <!-- Recognition: black, white cards -->
+    <div class="v4-band dark v4-recog">
+      <div class="v4-head v4-reveal">
+        <span class="v4-tag">Recognition</span>
+        <h2>Awards &amp; certifications</h2>
+      </div>
+      <div class="v4-cards">
+        <div class="v4-card v4-reveal"><small>NTT DATA · FY25</small><h3>India Delivery Excellence Award</h3><p>Given to 65 of around 40,000 employees.</p></div>
+        <div class="v4-card v4-reveal"><small>NTT DATA · Q4 2025</small><h3>Best People Manager</h3><p>Leading a 50+ member onshore and offshore team.</p></div>
+        <div class="v4-card v4-reveal"><small>NTT DATA · 2025</small><h3>Best Technical Paper</h3><p>"AI-Adopted Agile Project Management: The Time Saver".</p></div>
+      </div>
+      <div class="chips v4-certs"><span class="chip">PMP</span><span class="chip">CSM</span><span class="chip">Salesforce Certified Platform Administrator</span><span class="chip">Salesforce Certified MuleSoft Integration Associate</span></div>
+    </div>
+
+    <!-- Latest posts: white -->
+    <div class="v4-band light v4-blog">
+      <div class="v4-head v4-reveal">
+        <span class="v4-tag">Blog</span>
+        <h2>Latest stories</h2>
+      </div>
+      <div class="v4-posts" id="v4Posts"></div>
+      <p class="v4-more"><a href="#blogs">All posts →</a></p>
+    </div>
+
+    <!-- Contact call to action and Ava: black -->
+    <div class="v4-band dark v4-cta">
+      <div class="v4-cta-text v4-reveal">
+        <span class="v4-tag">Contact</span>
+        <h2>Have a programme or an idea in mind?</h2>
+        <p>Tell me what you're working on and I'll reply with how I can help.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn solid" data-reason="Consulting / project delivery">Start a conversation</a>
+          <a href="https://wa.me/919600474973" class="btn" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="card ask-ava" id="askAva" hidden>
+        <span class="ava-av" data-ava></span>
+        <div>
+          <h3>Questions? Ask Ava</h3>
+          <p>My AI assistant answers from everything on this site, in seconds.</p>
+          <div class="ask-chips"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2034,6 +2273,18 @@ window.CMDK_ITEMS = () => [
 $("#year").textContent = new Date().getFullYear();
 if (STATIC_POSTS) $$("a[data-post]").forEach(a => a.href = postHref(a.dataset.post));
 if (STATIC_POSTS) $$("a[href^='#']").forEach(a => { const id = a.getAttribute("href").slice(1); if (PAGES.includes(id)) a.href = pageHref(id); });
+// --- Home: the three latest posts ---
+(function v4Posts() {
+  const el = document.getElementById("v4Posts");
+  if (!el) return;
+  el.innerHTML = [...BLOGS].sort((a, b) => b.start.localeCompare(a.start)).slice(0, 3).map(b => `
+    <a class="v4-post v4-reveal" href="${postHref(b.slug)}">
+      ${b.image ? `<img src="${esc(b.image)}" alt="" loading="lazy" decoding="async">` : `<div class="v4-ph">${b.icon || "📝"}</div>`}
+      <small>${esc(b.category)} · ${esc(b.period)} · ${readMins(b)} min read</small>
+      <h3>${esc(b.title)}</h3>
+    </a>`).join("");
+})();
+
 renderFilters(); renderPosts(); route();
 </script>
 <script id="v2-shared">
@@ -2115,7 +2366,7 @@ renderFilters(); renderPosts(); route();
   });
 
   // ---------- Reveal on scroll ----------
-  var REVEAL = ".section-head, h2.sub, .card:not(.post), .award-banner, .now-strip, .logo-strip, .process li, .g-item, .related";
+  var REVEAL = ".section-head, h2.sub, .card:not(.post), .award-banner, .now-strip, .logo-strip, .process li, .g-item, .related, .v4-reveal";
   if (!reduce && "IntersectionObserver" in w) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

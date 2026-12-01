@@ -38,12 +38,11 @@ Blog cover photos are from [Unsplash](https://unsplash.com) and used under the [
 
 ## Versions
 
-Each version is a git tag, so any of them can be restored.
-
-| Version | Name | What it is | Tag |
+| Version | Name | What it is | Where it is |
 |---|---|---|---|
-| V1 | Standard | The original blue and white site: Home, About, Blogs, Gallery, Contact, Ava, blog posts | `v1.0` |
-| V2 | Modern touches | Floating nav, Ctrl+K search, scroll animations, counting stats, card tilt, featured blog post, reading time, Services page (**current, live**) | `v2.0` |
-| V3 | Bento grid | V2 plus the Home page rebuilt as a bento grid of tiles (not live; commit `6250305`) | `v3.0` |
+| V1 | Standard | The original blue and white site | git commit `ebe37f5` |
+| V2 | Modern touches | V1 plus floating nav, Ctrl+K search, animations and the Services page | `versions/v2/index.html` |
+| V3 | Bento grid | V2 with a bento grid Home page (never made live) | git commit `6250305` |
+| V4 | Black and white | Black and white design with a blue accent, inspired by a consulting template (**current, live**) | `index.html` |
 
-To look at an older version: `git checkout v2.0`. To bring one back on the live site, restore `index.html` from that tag and push.
+To bring V2 back on the live site: copy `versions/v2/index.html` over `index.html` and push. To look at V1 or V3, run `git checkout <commit>`.

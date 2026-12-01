@@ -124,7 +124,7 @@ function postPage(b, newer, older) {
     author: { "@type": "Person", "@id": SITE_URL + "/#person", name: siteName, url: SITE_URL + "/" }
   };
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -146,7 +146,7 @@ ${fonts}
 <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png?v=2" />
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2" />
-<meta name="theme-color" content="#0b2e6f" />
+<meta name="theme-color" content="#000000" />
 ${style}
 <style>
   .related { margin-top: 36px; }
@@ -277,29 +277,6 @@ posts.forEach((b, k) => {
   fs.writeFileSync(path.join(OUT, "blog", `${b.slug}.html`), postPage(b, posts[k - 1], posts[k + 1]));
 });
 
-// ---------- V4 design preview ----------
-// The v4/ folder holds a separate design (home.html, theme.css, v4.js). It is built from the same
-// index.html, so all content stays in one place, and published at /v4/. It is not linked from the
-// site, not in the sitemap and marked noindex, so V2 stays the public design.
-const v4Dir = path.join(ROOT, "v4");
-if (fs.existsSync(path.join(v4Dir, "home.html"))) {
-  const read = f => fs.readFileSync(path.join(v4Dir, f), "utf8");
-  const homeFrom = html.indexOf('  <section class="page" id="home">');
-  const homeTo = html.indexOf("  <!-- ===================== ABOUT");
-  if (homeFrom < 0 || homeTo < 0) throw new Error("Could not find the Home section for V4");
-  const swap = (s, from, to) => { if (!s.includes(from)) throw new Error("V4: could not find " + from.slice(0, 50)); return s.replace(from, to); };
-  let v4 = html.slice(0, homeFrom) + read("home.html") + html.slice(homeTo);
-  v4 = swap(v4, '<html lang="en">', '<html lang="en" data-theme="dark">');
-  v4 = swap(v4, '<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n<base href="/" />\n<meta name="robots" content="noindex, nofollow" />');
-  v4 = v4.replace(/<title>[^<]*<\/title>/, "<title>Ramakrishnann Sasikumar · Program Manager (V4 preview)</title>");
-  v4 = swap(v4, "family=Inter:wght@400;500;600", "family=Inter:wght@400;500;600&family=Poppins:wght@200;300;400;500");
-  v4 = swap(v4, '.process li, .g-item, .related";', '.process li, .g-item, .related, .v4-reveal";');
-  v4 = swap(v4, "</style>\n</head>", "</style>\n<style>\n" + read("theme.css") + "</style>\n</head>");
-  v4 = swap(v4, "</script>\n</body>", "</script>\n<script>\n" + read("v4.js") + "</script>\n</body>");
-  fs.mkdirSync(path.join(OUT, "v4"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "v4", "index.html"), v4);
-}
-
 const today = new Date().toISOString().slice(0, 10);
 const urls = [`${SITE_URL}/`, ...SECTIONS.map(s => `${SITE_URL}/${s}/`), ...posts.map(b => `${SITE_URL}/blog/${b.slug}.html`)];
 fs.writeFileSync(path.join(OUT, "sitemap.xml"),
@@ -325,6 +302,6 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), [
 
 // Knowledge for the chat assistant (read live by the Worker in worker/)
 fs.writeFileSync(path.join(OUT, "chat-knowledge.txt"), buildKnowledge(html));
-fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /v4/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 console.log(`Built ${posts.length} blog pages, sitemap.xml and robots.txt into ${path.relative(ROOT, OUT) || "."}`);
